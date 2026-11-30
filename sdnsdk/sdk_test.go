@@ -69,6 +69,42 @@ func testSDNHTTP() realSDNHTTP {
 	}
 }
 
+func TestAuthorizeAccount(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		statusCode int
+		response   string
+		wantErr    string
+	}{
+		{"accepted", http.StatusOK, `{"status":true}`, ""},
+		{"denied", http.StatusOK, `{"status":false}`, "invalid account credentials"},
+		{"missing verdict", http.StatusOK, `{}`, "invalid account credentials"},
+		{"offline", http.StatusServiceUnavailable, ``, "SDN service unavailable"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				assert.Equal(t, http.MethodPost, r.Method)
+				assert.Equal(t, "/accounts/auth", r.URL.RequestURI())
+				assert.Equal(t, "application/json", r.Header.Get("Content-Type"))
+				var body map[string]string
+				assert.NoError(t, json.NewDecoder(r.Body).Decode(&body))
+				assert.Equal(t, map[string]string{"account_id": "customer", "secret_hash": "credential"}, body)
+				w.WriteHeader(tt.statusCode)
+				_, _ = io.WriteString(w, tt.response)
+			}))
+			defer server.Close()
+
+			sdn := realSDNHTTP{sdnURL: server.URL, sslCerts: SetupTestCerts()}
+			err := sdn.AuthorizeAccount(context.Background(), "customer", "credential")
+			if tt.wantErr == "" {
+				require.NoError(t, err)
+			} else {
+				require.ErrorContains(t, err, tt.wantErr)
+			}
+		})
+	}
+}
+
 func TestRegister_BlockchainNetworkNumberUpdated(t *testing.T) {
 	testTable := []struct {
 		nodeModel         message.NodeModel
