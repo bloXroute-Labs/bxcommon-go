@@ -79,7 +79,7 @@ func Init(logConfig *Config, fluentDConfig *FluentDConfig, version string) (clos
 	log.Logger = zerolog.New(zerolog.MultiLevelWriter(writers...)).Level(logLevel).With().Timestamp().Logger()
 
 	log.Debug().Msg("log initiated")
-	log.Info().Str("version", version).Msgf("%v is starting with arguments %v", logConfig.AppName, strings.Join(os.Args[1:], " "))
+	log.Info().Str("version", version).Msgf("%v is starting with arguments %v", logConfig.AppName, strings.Join(RedactArgs(os.Args[1:]), " "))
 
 	return func() {
 		for _, f := range closeFuncs {
