@@ -807,29 +807,14 @@ func (s *realSDNHTTP) FetchCustomerAccountModel(accountID types.AccountID) (mess
 }
 
 // AuthorizeAccount asks the SDN to verify an account's secret hash without fetching its credentials.
+// See AccountVerifier.AuthorizeAccount for the errors.
 func (s *realSDNHTTP) AuthorizeAccount(ctx context.Context, accountID types.AccountID, secretHash string) error {
-	body, err := json.Marshal(struct {
-		AccountID  types.AccountID `json:"account_id"`
-		SecretHash string          `json:"secret_hash"`
-	}{accountID, secretHash})
+	client, err := s.httpClient()
 	if err != nil {
 		return err
 	}
-
-	resp, err := s.httpWithContext(ctx, s.sdnURL+"/accounts/auth", http.MethodPost, bytes.NewReader(body))
-	if err != nil {
-		return fmt.Errorf("could not authorize account with SDN: %w", err)
-	}
-	var result struct {
-		Status bool `json:"status"`
-	}
-	if err := json.Unmarshal(resp, &result); err != nil {
-		return fmt.Errorf("could not decode SDN account authorization: %w", err)
-	}
-	if !result.Status {
-		return errors.New("invalid account credentials")
-	}
-	return nil
+	defer client.CloseIdleConnections()
+	return NewAccountVerifier(client, s.sdnURL).AuthorizeAccount(ctx, accountID, secretHash)
 }
 
 // getRelays gets the potential relays for a gateway
