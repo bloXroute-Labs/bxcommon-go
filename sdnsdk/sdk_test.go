@@ -8,6 +8,7 @@ import (
 	"crypto/x509/pkix"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"io"
 	"math/big"
@@ -78,8 +79,10 @@ func TestAuthorizeAccount(t *testing.T) {
 	}{
 		{"accepted", http.StatusOK, `{"status":true}`, ""},
 		{"denied", http.StatusOK, `{"status":false}`, "invalid account credentials"},
-		{"missing verdict", http.StatusOK, `{}`, "invalid account credentials"},
+		{"missing verdict", http.StatusOK, `{}`, "no status"},
 		{"offline", http.StatusServiceUnavailable, ``, "SDN service unavailable"},
+		{"rate limited, no body", http.StatusTooManyRequests, ``, "429 Too Many Requests"},
+		{"refused, body not JSON", http.StatusForbidden, `<html>`, "403 Forbidden"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -100,6 +103,12 @@ func TestAuthorizeAccount(t *testing.T) {
 				require.NoError(t, err)
 			} else {
 				require.ErrorContains(t, err, tt.wantErr)
+				assert.Equal(t, tt.name == "denied", errors.Is(err, ErrInvalidCredentials))
+				assert.Equal(t, tt.name == "offline", errors.Is(err, ErrSDNUnavailable))
+				var statusErr *StatusError
+				if assert.Equal(t, tt.statusCode != http.StatusOK, errors.As(err, &statusErr)) && statusErr != nil {
+					assert.Equal(t, tt.statusCode, statusErr.StatusCode)
+				}
 			}
 		})
 	}
