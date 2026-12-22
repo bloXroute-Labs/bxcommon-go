@@ -57,6 +57,8 @@ func (at AccountTier) GetRequestPriority() int {
 }
 
 // IsAtLeast indicates whether the account tier is higher or equal to minimumTier
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func (at AccountTier) IsAtLeast(minimumTier AccountTier) bool {
 	return at.GetRequestPriority() >= minimumTier.GetRequestPriority()
 }
@@ -77,6 +79,8 @@ func (at AccountTier) IsEnterprise() bool {
 }
 
 // ReceivesUnpaidTxs indicates whether the account tier receives unpaid txs (only >= ATierProfessional)
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func (at AccountTier) ReceivesUnpaidTxs() bool {
 	return at == ATierUltra || at == ATierElite || at == ATierEnterprise || at == ATierProfessional
 }
@@ -380,6 +384,8 @@ type Account struct {
 }
 
 // ValidateSecret returns an error unless secret is nonempty and matches either account hash.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func (a *Account) ValidateSecret(secret string) error {
 	if secret == "" || (secret != a.SecretHash && secret != a.SecretHashOld) {
 		return errors.New("invalid account secret")
@@ -398,6 +404,8 @@ func (a *Account) Validate() error {
 }
 
 // GetBundlesLimitForNetwork returns the bundle limits for the given network
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func (a *Account) GetBundlesLimitForNetwork(network string) (uint64, uint64) {
 	switch network {
 	case types.Mainnet:
@@ -453,6 +461,8 @@ func (a *AccountInfo) IsExpired() bool { return a.ExpireDate.Expired() }
 //
 // All per-chain grades are set to DefaultAccountGrade rather than left at the zero value -
 // see that constant for why an SDN-outage fallback must not look ungraded.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func GetDefaultEliteAccount(now time.Time) Account {
 	return Account{
 		AccountInfo: AccountInfo{

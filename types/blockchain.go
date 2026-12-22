@@ -152,6 +152,8 @@ var (
 )
 
 // NetworkToBlockDuration defines block interval for each network
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func NetworkToBlockDuration(network string) time.Duration {
 	switch network {
 	case Mainnet:

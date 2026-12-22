@@ -32,6 +32,8 @@ type Attributes struct {
 }
 
 // Matches return if a given peer is equal on ip/port/nodeID fields (generally good enough for an equals-type comparison)
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func (p Peer) Matches(ip string, port int64, nodeID types.NodeID) bool {
 	return p.IP == ip && p.Port == port && p.NodeID == nodeID
 }
@@ -55,6 +57,8 @@ func (pl Peers) Contains(p Peer) bool {
 }
 
 // ContainsPeerID returns if the given peer ID matches one of the peers in the peer list
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func (pl Peers) ContainsPeerID(peerID types.NodeID) bool {
 	for _, peer := range pl {
 		if peer.NodeID == peerID {

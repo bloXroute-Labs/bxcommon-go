@@ -53,7 +53,7 @@ func SetupTestCerts() *cert.SSLCerts {
 
 // NewTestCertsWithoutSetup uses the test certs specified in constants to return an utils.SSLCerts object for connection testing. This function does not do any setup/teardown of writing said files temporarily to disk.
 func NewTestCertsWithoutSetup() *cert.SSLCerts {
-	return cert.NewSSLCerts(SSLTestPath, SSLTestPath, "test")
+	return cert.NewSSLCertsFromFiles(cert.GetCertDir(SSLTestPath, SSLTestPath, "test"))
 }
 
 // SetupSSLFiles writes the fixed test certificates to disk for loading into an SSL context.

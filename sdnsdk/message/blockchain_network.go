@@ -75,6 +75,8 @@ type BlockchainNetwork struct {
 type BlockchainNetworks map[types.NetworkNum]*BlockchainNetwork
 
 // UpdateFrom - sets updates from a network
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func (bcn *BlockchainNetwork) UpdateFrom(network *BlockchainNetwork) {
 	bcn.AllowTimeReuseSenderNonce = network.AllowTimeReuseSenderNonce
 	bcn.AllowGasPriceChangeReuseSenderNonce = network.AllowGasPriceChangeReuseSenderNonce
@@ -92,6 +94,8 @@ func (bcns *BlockchainNetworks) FindNetwork(networkNum types.NetworkNum) (*Block
 }
 
 // IsAllowedTier check if tier is allowed in blockchain network
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func (bcn *BlockchainNetwork) IsAllowedTier(clientTier AccountTier) bool {
 	switch bcn.AllowedFromTier {
 	case ATierIntroductory:
