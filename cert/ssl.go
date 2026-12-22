@@ -59,6 +59,8 @@ func GetCertDir(registrationOnlyBaseURL, privateBaseURL, certName string) (priva
 // Registration only keys/certs are mandatory. If they cannot be loaded, this function will panic.
 // Private keys and certs must match each other. If they do not, a new private key will be generated
 // and written, pending loading of a new certificate.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func NewSSLCerts(registrationOnlyBaseURL, privateBaseURL, certName string) *SSLCerts {
 	privateCertFile, privateKeyFile, registrationOnlyCertFile, registrationOnlyKeyFile := GetCertDir(registrationOnlyBaseURL, privateBaseURL, certName)
 	return NewSSLCertsFromFiles(privateCertFile, privateKeyFile, registrationOnlyCertFile, registrationOnlyKeyFile)
@@ -319,6 +321,8 @@ func (s *SSLCerts) LoadPrivateConfig() (*tls.Config, error) {
 
 // LoadPrivateConfigWithCA generates TLS config from the private certificate.
 // The resulting config can be used to configure a server that allows inbound connections.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func (s *SSLCerts) LoadPrivateConfigWithCA(caPath string) (*tls.Config, error) {
 	s.lock.Lock()
 	defer s.lock.Unlock()

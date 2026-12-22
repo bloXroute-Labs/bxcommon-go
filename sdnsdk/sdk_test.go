@@ -1245,7 +1245,7 @@ func TestRotateCertificate_RotatesWhenExpiring(t *testing.T) {
 	rotatedCert := newCertPEM(2, 2*privateCertRenewalPeriodDays*24*time.Hour)
 
 	require.NoError(t, os.WriteFile(registrationOnlyCertFile, expiringCert, 0644))
-	sslCerts := cert.NewSSLCerts(SSLTestPath, SSLTestPath, certName)
+	sslCerts := cert.NewSSLCertsFromFiles(cert.GetCertDir(SSLTestPath, SSLTestPath, certName))
 
 	exp, err := sslCerts.RegistrationOnlyCertExpirationDate()
 	require.NoError(t, err)
@@ -1329,7 +1329,7 @@ func TestRotateCertificate_NoopWhenNotWithinRenewalWindow(t *testing.T) {
 	}
 
 	// initialize ssl certs from files (will pick up our long-lived cert)
-	sslCerts := cert.NewSSLCerts(SSLTestPath, SSLTestPath, certName)
+	sslCerts := cert.NewSSLCertsFromFiles(cert.GetCertDir(SSLTestPath, SSLTestPath, certName))
 
 	// sanity check expiration is NOT within renewal period
 	exp, err := sslCerts.RegistrationOnlyCertExpirationDate()

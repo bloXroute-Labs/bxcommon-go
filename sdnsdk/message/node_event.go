@@ -37,6 +37,8 @@ type NodeEvent struct {
 }
 
 // NewNodeConnectionEvent returns an online NodeEvent for a peer.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func NewNodeConnectionEvent(peerID types.NodeID, networkNum types.NetworkNum) NodeEvent {
 	return NodeEvent{
 		NodeID:    peerID,
@@ -46,6 +48,8 @@ func NewNodeConnectionEvent(peerID types.NodeID, networkNum types.NetworkNum) No
 }
 
 // NewNodeDisconnectionEvent returns an offline NodeEvent for a peer.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func NewNodeDisconnectionEvent(peerID types.NodeID) NodeEvent {
 	return NodeEvent{
 		NodeID:    peerID,
@@ -54,6 +58,8 @@ func NewNodeDisconnectionEvent(peerID types.NodeID) NodeEvent {
 }
 
 // NewNodeDisabledEvent returns a disabled NodeEvent for a peer.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func NewNodeDisabledEvent(peerID types.NodeID, reason string) NodeEvent {
 	return NodeEvent{
 		NodeID:    peerID,
@@ -63,6 +69,8 @@ func NewNodeDisabledEvent(peerID types.NodeID, reason string) NodeEvent {
 }
 
 // NewBlockchainNodeConnEstablishedEvent returns an established NodeEvent for a peer.
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func NewBlockchainNodeConnEstablishedEvent(NodeID types.NodeID, peerIP string, peerPort int, timestamp string, version int, name string) NodeEvent {
 	return NodeEvent{
 		Timestamp: timestamp,
@@ -76,6 +84,8 @@ func NewBlockchainNodeConnEstablishedEvent(NodeID types.NodeID, peerIP string, p
 }
 
 // NewBlockchainNodeConnError returns an error NodeEvent for a peer.
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func NewBlockchainNodeConnError(NodeID types.NodeID, peerIP string, peerPort int, timestamp string) NodeEvent {
 	return NodeEvent{
 		Timestamp: timestamp,
@@ -87,6 +97,8 @@ func NewBlockchainNodeConnError(NodeID types.NodeID, peerIP string, peerPort int
 }
 
 // NewAddAccessibleGatewayEvent returns add accessible gateway event
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func NewAddAccessibleGatewayEvent(nodeID types.NodeID, reason string, timestamp string) NodeEvent {
 	return NodeEvent{
 		Timestamp: timestamp,
@@ -97,6 +109,8 @@ func NewAddAccessibleGatewayEvent(nodeID types.NodeID, reason string, timestamp 
 }
 
 // NewRemoveAccessibleGatewayEvent returns remove accessible gateway event
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 func NewRemoveAccessibleGatewayEvent(nodeID types.NodeID, reason string, timestamp string) NodeEvent {
 	return NodeEvent{
 		Timestamp: timestamp,

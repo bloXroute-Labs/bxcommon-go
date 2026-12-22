@@ -16,11 +16,15 @@ type FirewallRule struct {
 }
 
 // GetExpirationTime - returns the expirationTime of a rule
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func (firewallRule *FirewallRule) GetExpirationTime() time.Time {
 	return firewallRule.expirationTime
 }
 
 // SetExpirationTime - sets the expirationTime of a rule
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func (firewallRule *FirewallRule) SetExpirationTime(expirationTime time.Time) {
 	firewallRule.expirationTime = expirationTime
 }

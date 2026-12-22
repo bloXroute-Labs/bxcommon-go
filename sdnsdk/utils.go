@@ -12,6 +12,7 @@ import (
 	"github.com/bloXroute-Labs/bxcommon-go/v2/types"
 )
 
+// Deprecated: internal to bloXroute services; it will be removed.
 var ErrMalformedAuthHeader = errors.New("auth header is not in the correct format")
 
 // UpdateCacheFile - update a cache file
@@ -26,6 +27,8 @@ func LoadCacheFile(dataDir string, fileName string) ([]byte, error) {
 }
 
 // GetIP checks the existence of and returns the IP address for a host name
+//
+// Deprecated: internal helper; it will be unexported.
 func GetIP(host string) (string, error) {
 	addr := net.ParseIP(host)
 	if addr == nil {
@@ -49,6 +52,8 @@ func GetIP(host string) (string, error) {
 }
 
 // GetAccountIDSecretHashFromHeader extracts accountID and secret values from an authorization header
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 func GetAccountIDSecretHashFromHeader(authHeader string) (types.AccountID, string, error) {
 	payload, err := base64.StdEncoding.DecodeString(authHeader)
 	if err != nil {

@@ -56,9 +56,11 @@ const (
 
 // SDNHTTP is the interface for realSDNHTTP type
 type SDNHTTP interface {
+	// Deprecated: unused across bloXroute-Labs; it will be removed.
 	SDNURL() string
 	NodeID() types.NodeID
 	Networks() *message.BlockchainNetworks
+	// Deprecated: unused across bloXroute-Labs; it will be removed.
 	SetNetworks(networks message.BlockchainNetworks)
 	FetchAllBlockchainNetworks() error
 	FetchBlockchainNetwork() error
@@ -68,21 +70,29 @@ type SDNHTTP interface {
 	AccountModel() message.Account
 	NetworkNum() types.NetworkNum
 	Register() error
+	// Deprecated: internal to bloXroute services; it will be removed.
 	NeedsRegistration() bool
 	FetchCustomerAccountModel(accountID types.AccountID) (message.Account, error)
+	// Deprecated: internal to bloXroute services; it will be removed.
 	AuthorizeAccount(ctx context.Context, accountID types.AccountID, secretHash string) error
 	DirectRelayConnections(relayHosts string, relayLimit uint64, relayInstructions chan<- RelayInstruction, ignoredRelays IgnoredRelaysMap) error
 	FindNetwork(networkNum types.NetworkNum) (*message.BlockchainNetwork, error)
 	MinTxAge() time.Duration
+	// Deprecated: unused across bloXroute-Labs; it will be removed.
 	SendNodeEvent(event message.NodeEvent, id types.NodeID)
 	Get(endpoint string, requestBody []byte) ([]byte, error)
+	// Deprecated: unused across bloXroute-Labs; it will be removed.
 	GetQuotaUsage(accountID string) (*QuotaResponseBody, error)
 	FindNewRelay(ctx context.Context, oldRelayIP string, oldRelayIPPort int64, relayInstructions chan RelayInstruction, ignoredRelays IgnoredRelaysMap)
 	FindFastestRelays(relayInstructions chan<- RelayInstruction, ignoredRelays IgnoredRelaysMap)
 	RotateCertificate(ctx context.Context) error
+	// Deprecated: internal to bloXroute services; it will be removed.
 	GetSubmissionStatus(ctx context.Context, accountID types.AccountID, networkNum types.NetworkNum, whitelisted bool) (*SubmissionStatus, error)
+	// Deprecated: internal to bloXroute services; it will be removed.
 	GetSubmissionStatusBulk(ctx context.Context, networkNum types.NetworkNum, requests []SubmissionStatusRequest) (*SubmissionStatusBulkResponse, error)
+	// Deprecated: internal to bloXroute services; it will be removed.
 	UpdateAccountGrade(ctx context.Context, accountID types.AccountID, network string, grade int) error
+	// Deprecated: internal to bloXroute services; it will be removed.
 	UpdateAccountGradesBulk(ctx context.Context, network string, grades map[types.AccountID]int) (*UpdateAccountGradesBulkResponse, error)
 }
 
@@ -132,6 +142,7 @@ type RelayInstruction struct {
 // ConnInstructionType specifies connection or disconnection
 type ConnInstructionType int
 
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 type QuotaRequestBody struct {
 	AccountID string `json:"account_id"`
 }
@@ -148,18 +159,23 @@ type NewCertificateResponse struct {
 }
 
 // QuotaResponseBody quota usage response body
+//
+// Deprecated: unused across bloXroute-Labs; it will be removed.
 type QuotaResponseBody struct {
 	AccountID   string `json:"account_id"`
 	QuotaFilled int    `json:"quota_filled"`
 	QuotaLimit  int    `json:"quota_limit"`
 }
 
+// Deprecated: internal to bloXroute services; it will be removed.
 type SubmissionStatus struct {
 	SubmissionStatus bool `json:"submission_status"`
 }
 
 // SubmissionStatusRequest is one entry of the bulk submission-status request
 // body: the account to look up, plus the caller's whitelisted flag for it.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 type SubmissionStatusRequest struct {
 	AccountID   types.AccountID `json:"account_id"`
 	Whitelisted bool            `json:"whitelisted"`
@@ -167,6 +183,8 @@ type SubmissionStatusRequest struct {
 
 // AccountSubmissionStatus is the SDN's answer for one account of a bulk
 // submission-status request.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 type AccountSubmissionStatus struct {
 	AccountID        types.AccountID `json:"account_id"`
 	SubmissionStatus bool            `json:"submission_status"`
@@ -176,6 +194,8 @@ type AccountSubmissionStatus struct {
 // submission-status endpoint. Accounts the SDN could not answer for are
 // counted in Failed and are absent from Results - a caller keeps whatever it
 // already had for them rather than defaulting.
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 type SubmissionStatusBulkResponse struct {
 	Total     int                       `json:"total"`
 	Succeeded int                       `json:"succeeded"`
@@ -184,6 +204,8 @@ type SubmissionStatusBulkResponse struct {
 }
 
 // UpdateAccountGradesBulkResponse is the response body for a bulk account grade update
+//
+// Deprecated: internal to bloXroute services; it will be removed.
 type UpdateAccountGradesBulkResponse struct {
 	Total     int                        `json:"total"`
 	Succeeded int                        `json:"succeeded"`
@@ -196,9 +218,12 @@ type UpdateAccountGradesBulkResponse struct {
 // longer BSCMainnet/Mainnet-style network identifiers used elsewhere (those
 // describe peer/network connections, not this grade split).
 const (
+	// Deprecated: internal to bloXroute services; it will be removed.
 	GradeNetworkBSC = "bsc"
+	// Deprecated: internal to bloXroute services; it will be removed.
 	GradeNetworkETH = "eth"
-	GradeNetworkRH  = "rh"
+	// Deprecated: internal to bloXroute services; it will be removed.
+	GradeNetworkRH = "rh"
 )
 
 type relayToSwitch struct {
